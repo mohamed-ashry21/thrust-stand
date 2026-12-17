@@ -1,9 +1,6 @@
 # Solid Rocket Motor Thrust Stand
 
 > Horizontal static-test thrust stand with thrust and chamber-pressure data acquisition, designed for the KNSU burning-rate characterization campaign.
-
-**Team project: The Odyssey, Department of Aerospace Engineering, Cairo University (2026)**
-
 > 🚧 **Work in progress.** CAD files, the design report and images are being uploaded to this repository.
 
 ## Overview
@@ -98,7 +95,4 @@ _Calibration data and thrust/pressure curves will be added here._
 
 <!-- ![Overview](Images/01_overview_labeled.png) -->
 
-## Author
 
-**Mohamed Ashraf Abdelgawad**, Aerospace Engineering, Cairo University. Member of The Odyssey team.
-[GitHub](https://github.com/mohamed-ashry21) · [LinkedIn](https://www.linkedin.com/in/mohammed-ashraf-2868a1339)

@@ -1,7 +1,11 @@
 # Solid Rocket Motor Thrust Stand
 
 > Horizontal static-test thrust stand with thrust and chamber-pressure data acquisition, designed for the KNSU burning-rate characterization campaign.
-> 🚧 **Work in progress.** CAD files, the design report and images are being uploaded to this repository.
+
+![Thrust stand overview](Images/01_overview_labeled.png)
+
+📄 **Design report:** [PDF](Report/Thrust_Stand_and_KNSU_Burn_Rate_Report.pdf) · [Word](Report/Thrust_Stand_and_KNSU_Burn_Rate_Report.docx)  
+🧩 **CAD:** [STEP assembly](CAD/thrust_stand.step) · [SolidWorks guide](CAD/README.md)
 
 ## Overview
 
@@ -27,6 +31,8 @@ The project covers:
 - **Electronics holder:** 3D-printed tray on the rails, in front of the thrust mount and shielded from the exhaust
 - **Calibration:** in situ with the motor mounted, using known weights over a pulley in loading and unloading sequences. The hysteresis measures the carriage friction error
 
+![Load cell mounting](Images/02_load_cell_mounting.png)
+
 **Thrust load path (+X):** forward closure → forward motor mount → pusher button → load cell → thrust mount → frame
 
 ## Instrumentation and electronics
@@ -38,6 +44,10 @@ The project covers:
 | Thrust | 100 kg load cell + HX711 |
 | Chamber pressure | 3 × 0–15 MPa 4–20 mA transducers, read by 2 × ADS1115 for 500+ samples/s |
 | Logging | microSD |
+
+![Electronics block diagram](Images/03_electronics_block_diagram.png)
+
+<p align="center"><img src="Images/04_pcb_placement.png" width="48%" alt="PCB placement"> <img src="Images/electronics_holder.png" width="48%" alt="Electronics holder"></p>
 
 Pressure is measured through taps in the phenolic liner. The taps, the ports and the transducer inlets are packed with silicone grease, which transmits the pressure but keeps the hot gas away from the sensor.
 
@@ -63,10 +73,19 @@ A lost Wi-Fi heartbeat (more than 1 s) returns the servo to **SAFE**.
 
 ```
 thrust-stand/
-├── Report/     # Design report (Word + PDF)
-├── CAD/        # STEP assemblies for SolidWorks + printable STL of the electronics tray
-├── Images/     # Labelled views, load-cell mounting, block diagram, PCB placement
-└── Source/     # Parametric CAD model (build123d Python) that generates every CAD file
+├── Report/
+│   ├── Thrust_Stand_and_KNSU_Burn_Rate_Report.pdf    # Design report
+│   └── Thrust_Stand_and_KNSU_Burn_Rate_Report.docx   # Editable Word version (native equations)
+├── CAD/
+│   ├── thrust_stand.step          # Full stand assembly
+│   ├── load_cell_detail.step      # Forward mount, pusher, load cell, thrust mount
+│   ├── electronics_holder.step    # Holder tray with PCB and modules
+│   ├── holder_tray.step           # Holder tray alone
+│   ├── holder_tray_print.stl      # Ready-to-print tray (PETG)
+│   └── README.md                  # SolidWorks import and editing guide
+├── Images/                        # Overview, load-cell mounting, block diagram, PCB placement, holder
+└── Source/
+    └── thrust_stand.py            # Parametric build123d model that generates every CAD file
 ```
 
 ## Opening the CAD in SolidWorks
@@ -76,7 +95,7 @@ No code is needed:
 1. **File → Open**, set the file type to **STEP**, and open `CAD/thrust_stand.step`.
 2. It opens as an assembly with every part named. Save it as `.SLDASM`.
 
-The model uses **Z up** with **X along the thrust axis**. SolidWorks uses Y up, so the stand first appears lying on its back. The geometry is correct.
+The model uses **Z up** with **X along the thrust axis**. SolidWorks uses Y up, so the stand first appears lying on its back. The geometry is correct. See the [CAD and SolidWorks guide](CAD/README.md) for making the parts editable and standing the model upright.
 
 To change a dimension (for example the load cell size) and regenerate every file, edit the parameters at the top of `Source/thrust_stand.py` and rebuild it.
 
@@ -93,6 +112,5 @@ To change a dimension (for example the load cell size) and regenerate every file
 
 _Calibration data and thrust/pressure curves will be added here._
 
-<!-- ![Overview](Images/01_overview_labeled.png) -->
 
 

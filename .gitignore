@@ -1,0 +1,17 @@
+# CAD temp / backup files
+~$*
+*.SLDBAK
+*.swbak
+Backup of *
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Office temp files
+~$*.docx
+
+# OS
+.DS_Store
+Thumbs.db
